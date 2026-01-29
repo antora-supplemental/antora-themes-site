@@ -1,0 +1,109 @@
+= Environment Variables
+:navtitle: Environment Variables
+:description: Configuration options for the Antora Themes Gallery
+
+== Required Variables
+
+[cols="2,3,1"]
+|===
+| Variable | Description | Required
+
+| `TURSO_DATABASE_URL`
+| Turso database connection URL
+| Yes
+
+| `TURSO_AUTH_TOKEN`
+| Turso authentication token
+| Yes
+|===
+
+== OAuth Providers
+
+Configure at least one OAuth provider for user authentication.
+
+=== GitHub
+
+[cols="1,3"]
+|===
+| Variable | Description
+
+| `GITHUB_CLIENT_ID`
+| OAuth App client ID
+
+| `GITHUB_CLIENT_SECRET`
+| OAuth App client secret
+|===
+
+.Setup Steps
+. Go to https://github.com/settings/developers
+. Click "New OAuth App"
+. Set callback URL: `https://your-domain/api/auth/callback/github`
+. Copy Client ID and Secret
+
+=== GitLab
+
+[cols="1,3"]
+|===
+| Variable | Description
+
+| `GITLAB_CLIENT_ID`
+| Application ID
+
+| `GITLAB_CLIENT_SECRET`
+| Application secret
+|===
+
+.Setup Steps
+. Go to https://gitlab.com/-/user_settings/applications
+. Create new application
+. Scopes: `read_user`
+. Callback URL: `https://your-domain/api/auth/callback/gitlab`
+
+=== Google
+
+[cols="1,3"]
+|===
+| Variable | Description
+
+| `GOOGLE_CLIENT_ID`
+| OAuth 2.0 Client ID
+
+| `GOOGLE_CLIENT_SECRET`
+| OAuth 2.0 Client secret
+|===
+
+.Setup Steps
+. Go to https://console.cloud.google.com/apis/credentials
+. Create OAuth 2.0 Client ID
+. Application type: Web application
+. Authorized redirect URI: `https://your-domain/api/auth/callback/google`
+
+== Example .env File
+
+[source,properties]
+----
+# Database (required)
+TURSO_DATABASE_URL=libsql://antora-themes-user.aws-us-east-1.turso.io
+TURSO_AUTH_TOKEN=eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...
+
+# GitHub OAuth (recommended)
+GITHUB_CLIENT_ID=Iv1.abc123
+GITHUB_CLIENT_SECRET=secret123
+
+# GitLab OAuth (optional)
+GITLAB_CLIENT_ID=app-id
+GITLAB_CLIENT_SECRET=secret
+
+# Google OAuth (optional)
+GOOGLE_CLIENT_ID=123456.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-secret
+----
+
+== Vercel Configuration
+
+Add all variables in:
+
+. Project Settings → Environment Variables
+. Or via CLI: `vercel env add VARIABLE_NAME`
+
+IMPORTANT: Don't commit `.env` to version control. It's already in `.gitignore`.

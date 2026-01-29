@@ -1,0 +1,112 @@
+= Design Decisions
+:navtitle: Design Decisions
+:description: Why the gallery uses decentralized previews
+
+This page documents the architectural decisions that shaped the Antora Themes Gallery.
+
+== The Problem
+
+We wanted to create a site that:
+
+* Indexes Antora themes from the community
+* Shows live previews of each theme
+* Lets theme developers submit their work easily
+
+== Approach 1: Centralized Builds (Rejected)
+
+The initial design considered building theme previews on our servers:
+
+=== How It Would Work
+
+. Developer submits repository URL
+. Our server clones the repo
+. Runs `gulp bundle` to build the UI
+. Runs Antora with sample content
+. Hosts the result
+
+=== Why We Rejected It
+
+[cols="1,3"]
+|===
+| Issue | Details
+
+| *Security Risk*
+| Running untrusted Handlebars templates and build scripts = potential RCE
+
+| *Compute Costs*
+| Every theme submission triggers a build job
+
+| *Maintenance Burden*
+| Need to maintain Docker workers, job queues, etc.
+
+| *Inconsistency*
+| Different Node versions, build failures, etc.
+|===
+
+== Approach 2: Decentralized Previews (Adopted)
+
+Instead, we offload builds to the developer's repository:
+
+=== How It Works
+
+. Developer sets up GitHub Actions in their repo
+. Action builds theme and deploys to GitHub Pages
+. Action generates `preview.png` screenshot
+. Developer submits repo URL to gallery
+. Gallery stores metadata and links
+
+=== Benefits
+
+[cols="1,3"]
+|===
+| Benefit | Details
+
+| *Zero Security Risk*
+| We never execute untrusted code
+
+| *No Compute Costs*
+| Developers use GitHub's free Actions minutes
+
+| *Simple Architecture*
+| Gallery is just a metadata database
+
+| *Developer Control*
+| Full control over their build and demo
+|===
+
+=== Trade-offs
+
+* Requires developers to set up GitHub Actions
+* Preview consistency depends on developers keeping actions updated
+* Can't guarantee all previews use the same sample content
+
+We mitigate these with a *template repository* that developers can fork.
+
+== Comparison
+
+[cols="1,2,2"]
+|===
+| Feature | Centralized | Decentralized
+
+| Compute Cost
+| We pay
+| Developer pays (free)
+
+| Security
+| High risk
+| Zero risk
+
+| Maintenance
+| Complex
+| Simple
+
+| Consistency
+| 100%
+| Variable
+|===
+
+== References
+
+The original design discussion:
+
+* https://gemini.google.com/app/e958944032de9856[Gemini conversation] exploring both approaches

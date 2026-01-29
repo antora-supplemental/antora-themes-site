@@ -1,0 +1,6 @@
+.For Theme Developers
+* xref:index.adoc[Getting Started]
+* xref:requirements.adoc[Requirements]
+* xref:template.adoc[Using the Template]
+* xref:github-action.adoc[GitHub Action Setup]
+* xref:submitting.adoc[Submitting Your Theme]

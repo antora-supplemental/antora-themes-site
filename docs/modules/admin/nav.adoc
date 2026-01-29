@@ -1,0 +1,9 @@
+.For Administrators
+* xref:index.adoc[Overview]
+* xref:concept.adoc[Design Decisions]
+* xref:architecture.adoc[Architecture]
+* Deployment
+ ** xref:setup.adoc[Setup Guide]
+ ** xref:environment.adoc[Environment Variables]
+* xref:authentication.adoc[Authentication]
+* xref:database.adoc[Database Schema]

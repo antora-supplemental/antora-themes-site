@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#1e293b"/>
+  <rect x="540" y="260" width="200" height="200" rx="20" fill="#334155"/>
+  <path d="M640 300 L700 380 L580 380 Z" fill="#64748b"/>
+  <circle cx="600" cy="340" r="20" fill="#64748b"/>
+  <text x="640" y="520" text-anchor="middle" fill="#64748b" font-family="system-ui" font-size="24">No Preview Available</text>
+</svg>

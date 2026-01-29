@@ -1,0 +1,12 @@
+{
+  "name": "antora-themes-site-docs",
+  "private": true,
+  "scripts": {
+    "build": "antora antora-playbook.yml",
+    "preview": "antora antora-playbook.yml && npx serve build/site"
+  },
+  "devDependencies": {
+    "@antora/cli": "^3.1",
+    "@antora/site-generator": "^3.1"
+  }
+}

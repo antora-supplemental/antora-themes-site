@@ -1,0 +1,23 @@
+# Antora Playbook for building the Antora Themes Gallery documentation
+# Run with: pnpm build
+
+site:
+  title: Antora Themes Gallery Docs
+  start_page: antora-themes-site::user:index.adoc
+
+content:
+  sources:
+    - url: .
+      branches: HEAD
+      start_path: .
+
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  supplemental_files: ./supplemental-ui
+
+asciidoc:
+  attributes:
+    source-highlighter: highlight.js
+    icons: font

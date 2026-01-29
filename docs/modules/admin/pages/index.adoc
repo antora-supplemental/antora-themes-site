@@ -1,0 +1,51 @@
+= Administrator Guide
+:navtitle: Overview
+:description: Technical documentation for deploying and maintaining the Antora Themes Gallery
+
+This section covers deploying, configuring, and maintaining your own instance of the Antora Themes Gallery.
+
+== Quick Start
+
+. xref:setup.adoc[Deploy to Vercel] with Turso database
+. xref:authentication.adoc[Configure OAuth providers]
+. Review and approve theme submissions
+
+== Architecture at a Glance
+
+[cols="1,2"]
+|===
+| Component | Technology
+
+| Frontend
+| Astro + SolidJS + TailwindCSS
+
+| Backend
+| Astro SSR on Vercel
+
+| Database
+| Turso (edge SQLite)
+
+| Auth
+| Lucia with OAuth + email/password
+|===
+
+== Key Decisions
+
+The gallery uses a *decentralized preview model* - theme developers host their own demos. See xref:concept.adoc[Design Decisions] for the reasoning.
+
+== Documentation Sections
+
+xref:concept.adoc[Design Decisions]::
+Why we chose decentralized previews over server-side builds
+
+xref:architecture.adoc[Architecture]::
+Technical deep-dive into the application structure
+
+xref:setup.adoc[Setup Guide]::
+Step-by-step deployment instructions
+
+xref:authentication.adoc[Authentication]::
+OAuth configuration and session management
+
+xref:database.adoc[Database Schema]::
+Table structures and relationships

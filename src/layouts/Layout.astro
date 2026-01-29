@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import { getSession } from '../lib/auth';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = 'Antora Themes Gallery', 
+  description = 'Discover and preview beautiful Antora documentation themes'
+} = Astro.props;
+
+const { user } = await getSession(Astro.request);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body class="text-slate-100 antialiased">
+    <nav class="border-b border-slate-700/50 bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <a href="/" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-lg flex items-center justify-center shadow-lg shadow-primary-500/25">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="font-semibold text-lg group-hover:text-primary-400 transition-colors">Antora Themes</span>
+          </a>
+          <div class="flex items-center gap-4">
+            <a href="/browse" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">Browse Themes</a>
+            {user ? (
+              <div class="flex items-center gap-3">
+                <a href="/submit" class="bg-primary-600 hover:bg-primary-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-lg shadow-primary-600/25">
+                  Submit Theme
+                </a>
+                <div class="relative group">
+                  <button class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
+                    {user.avatarUrl ? (
+                      <img src={user.avatarUrl} alt={user.name} class="w-8 h-8 rounded-full" />
+                    ) : (
+                      <div class="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white text-sm font-medium">
+                        {user.name.charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                    <span class="text-sm font-medium hidden sm:block">{user.name}</span>
+                  </button>
+                  <div class="absolute right-0 mt-2 w-48 bg-slate-800 border border-slate-700 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                    <a href="/api/auth/logout" class="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg">
+                      Sign out
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div class="flex items-center gap-2">
+                <a href="/login" class="text-slate-300 hover:text-white transition-colors text-sm font-medium">
+                  Sign in
+                </a>
+                <a href="/register" class="bg-primary-600 hover:bg-primary-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-lg shadow-primary-600/25">
+                  Sign up
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </nav>
+    
+    <main>
+      <slot />
+    </main>
+    
+    <footer class="border-t border-slate-700/50 bg-slate-900/50 mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-slate-400 text-sm">
+            Made with <span class="text-red-400">♥</span> for the Antora community
+          </p>
+          <div class="flex items-center gap-6">
+            <a href="https://antora.org" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition-colors text-sm">
+              Antora Docs
+            </a>
+            <a href="https://github.com/the-dev-center/antora-themes-site" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition-colors text-sm">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

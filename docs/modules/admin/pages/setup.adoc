@@ -1,0 +1,130 @@
+= Setup Guide
+:navtitle: Setup Guide
+:description: Deploy your own Antora Themes Gallery instance
+
+== Prerequisites
+
+* Node.js 18+
+* pnpm (`npm install -g pnpm`)
+* https://turso.tech[Turso account] (free tier available)
+* https://vercel.com[Vercel account]
+
+== 1. Clone Repository
+
+[source,bash]
+----
+git clone https://github.com/the-dev-center/antora-themes-site.git
+cd antora-themes-site
+pnpm install
+----
+
+== 2. Set Up Turso
+
+=== Install CLI
+
+.Windows (requires WSL)
+[source,bash]
+----
+wsl
+curl -sSfL https://get.tur.so/install.sh | bash
+----
+
+.macOS / Linux
+[source,bash]
+----
+curl -sSfL https://get.tur.so/install.sh | bash
+----
+
+=== Create Database
+
+[source,bash]
+----
+turso auth login
+turso db create antora-themes
+turso db show antora-themes --url      # Save this
+turso db tokens create antora-themes   # Save this
+----
+
+=== Configure Environment
+
+Create `.env`:
+
+[source,properties]
+----
+TURSO_DATABASE_URL=libsql://antora-themes-yourname.aws-us-east-1.turso.io
+TURSO_AUTH_TOKEN=eyJ...
+----
+
+=== Push Schema
+
+[source,bash]
+----
+npx drizzle-kit push
+----
+
+== 3. Configure OAuth
+
+See xref:environment.adoc[Environment Variables] for all OAuth provider setup.
+
+At minimum, configure one provider for user login.
+
+== 4. Local Development
+
+[source,bash]
+----
+pnpm dev
+----
+
+Site available at http://localhost:4321
+
+== 5. Deploy to Vercel
+
+=== Via Dashboard
+
+. Push code to GitHub
+. Go to https://vercel.com/new
+. Import repository
+. Add environment variables (from `.env`)
+. Deploy
+
+=== Via CLI
+
+[source,bash]
+----
+npm i -g vercel
+vercel login
+vercel --prod
+----
+
+== 6. Post-Deployment
+
+. Update OAuth callback URLs to use your Vercel domain
+. Test login with each configured provider
+. Submit a test theme
+
+== Troubleshooting
+
+=== Windows Build Errors
+
+Symlink errors during local build are Windows-specific and won't affect Vercel deployment.
+
+=== Database Connection Failed
+
+Ensure URL includes the region:
+
+[source]
+----
+# Correct
+libsql://antora-themes-user.aws-us-east-1.turso.io
+
+# Wrong
+libsql://antora-themes-user.turso.io
+----
+
+=== OAuth Callback Mismatch
+
+Callback URLs must exactly match:
+
+* `/api/auth/callback/github`
+* `/api/auth/callback/gitlab`
+* `/api/auth/callback/google`

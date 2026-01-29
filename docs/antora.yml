@@ -1,0 +1,7 @@
+name: antora-themes-site
+title: Antora Themes Gallery
+version: ~
+start_page: user:index.adoc
+nav:
+  - modules/user/nav.adoc
+  - modules/admin/nav.adoc

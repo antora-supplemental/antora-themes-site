@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SubmitThemeForm from '../components/SubmitThemeForm';
+import { getSession } from '../lib/auth';
+
+const { user } = await getSession(Astro.request);
+
+// Require authentication
+if (!user) {
+  return Astro.redirect('/login?redirect=/submit');
+}
+---
+
+<Layout title="Submit Theme | Antora Themes Gallery" description="Submit your Antora documentation theme to our gallery">
+  <section class="py-16 lg:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Header */}
+      <div class="text-center mb-12">
+        <a href="/browse" class="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium mb-6 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Back to Gallery
+        </a>
+        <h1 class="text-3xl lg:text-4xl font-bold text-white mb-4">Submit Your Theme</h1>
+        <p class="text-slate-400 max-w-xl mx-auto">
+          Share your Antora UI theme with the community. We'll validate your repository and add it to our gallery.
+        </p>
+        <p class="text-slate-500 text-sm mt-2">
+          Submitting as <span class="text-primary-400">{user.name}</span>
+        </p>
+      </div>
+
+      {/* Form */}
+      <SubmitThemeForm client:load userName={user.name} />
+
+      {/* Template Section */}
+      <div class="mt-16 pt-16 border-t border-slate-700/50">
+        <h2 class="text-2xl font-bold text-white mb-6 text-center">Use Our Template</h2>
+        <p class="text-slate-400 text-center mb-8 max-w-xl mx-auto">
+          Get started quickly with our template repository. It includes everything you need: 
+          sample content, GitHub Actions for automated builds, and screenshot generation.
+        </p>
+
+        <div class="bg-slate-800/30 rounded-xl p-6 border border-slate-700/50">
+          <h3 class="text-lg font-semibold text-white mb-4">Template Features</h3>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <li class="flex items-center gap-2 text-slate-300">
+              <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Standard Antora example content
+            </li>
+            <li class="flex items-center gap-2 text-slate-300">
+              <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Pre-configured GitHub Actions
+            </li>
+            <li class="flex items-center gap-2 text-slate-300">
+              <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Automatic GitHub Pages deployment
+            </li>
+            <li class="flex items-center gap-2 text-slate-300">
+              <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Auto-generated preview screenshots
+            </li>
+          </ul>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href="https://github.com/the-dev-center/antora-theme-template"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition-colors"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              View Template Repository
+            </a>
+            <a
+              href="https://github.com/new?template_name=antora-theme-template&template_owner=the-dev-center"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-primary-600 hover:bg-primary-500 text-white font-medium rounded-lg transition-colors shadow-lg shadow-primary-600/25"
+            >
+              Use This Template
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* GitHub Action Code */}
+      <div class="mt-12">
+        <h3 class="text-lg font-semibold text-white mb-4">Screenshot Generation Workflow</h3>
+        <p class="text-slate-400 text-sm mb-4">
+          Add this GitHub Action to your theme repository for automatic screenshot generation:
+        </p>
+        <div class="relative">
+          <pre class="bg-slate-900 rounded-xl p-4 overflow-x-auto text-sm text-slate-300 border border-slate-700/50"><code class="language-yaml">- name: Generate Preview Screenshot
+  uses: simonw/shot-scraper-action@v1
+  with:
+    url: https://$&#123;&#123; github.repository_owner &#125;&#125;.github.io/$&#123;&#123; github.event.repository.name &#125;&#125;/
+    output: preview.png
+    width: 1280
+    height: 720
+
+- name: Commit Screenshot
+  run: |
+    git config user.name "Preview Bot"
+    git config user.email "actions@github.com"
+    git add preview.png
+    git commit -m "Update preview screenshot" || exit 0
+    git push</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

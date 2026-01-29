@@ -1,0 +1,41 @@
+= Getting Started
+:navtitle: Getting Started
+:description: How to get your Antora theme listed in the gallery
+
+Welcome to the Antora Themes Gallery! This guide will help you prepare and submit your Antora UI theme.
+
+== What is the Antora Themes Gallery?
+
+The gallery is a central directory of community-created Antora documentation themes. Theme developers can:
+
+* Showcase their themes to the Antora community
+* Get discovered by documentation teams looking for themes
+* Share their work without hosting infrastructure
+
+== How It Works
+
+The gallery uses a *decentralized model*:
+
+. You host your theme's preview on GitHub Pages (free)
+. You add a screenshot to your repository
+. You submit your repository URL to the gallery
+. The gallery displays your theme with links to your demo
+
+[NOTE]
+====
+You maintain full control of your theme repository. The gallery only stores metadata and links - it doesn't copy or rebuild your theme.
+====
+
+== Quick Start
+
+. xref:requirements.adoc[Check the requirements]
+. xref:template.adoc[Use our template] or xref:github-action.adoc[add to existing repo]
+. xref:submitting.adoc[Submit your theme]
+
+== Example Themes
+
+Looking for inspiration? Check out these themes in the gallery:
+
+* https://docs.antora.org[Antora Default UI] - The official default theme
+* https://docs.hazelcast.com[Hazelcast Docs] - Modern theme with dark mode
+* https://docs.couchbase.com[Couchbase UI] - Enterprise documentation theme

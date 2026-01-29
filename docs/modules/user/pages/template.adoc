@@ -1,0 +1,105 @@
+= Using the Template
+:navtitle: Using the Template
+:description: The fastest way to create a gallery-ready Antora theme
+
+The easiest way to create a gallery-ready theme is to start from our template repository.
+
+== What's Included
+
+The template provides:
+
+* *Sample Antora content* - Documentation that showcases all UI elements
+* *Pre-configured GitHub Action* - Automatically builds and deploys your preview
+* *Screenshot generation* - Creates `preview.png` on every push
+* *Standard structure* - Everything in the right place
+
+== Creating Your Theme
+
+=== Step 1: Use the Template
+
+. Go to https://github.com/the-dev-center/antora-theme-template[the-dev-center/antora-theme-template]
+. Click btn:[Use this template] → btn:[Create a new repository]
+. Name your repository (e.g., `my-antora-theme`)
+. Make it *Public*
+. Click btn:[Create repository]
+
+=== Step 2: Enable GitHub Pages
+
+. Go to your new repository's *Settings*
+. Navigate to *Pages* in the sidebar
+. Under "Build and deployment":
+** Source: *GitHub Actions*
+. Save
+
+=== Step 3: Customize Your Theme
+
+Clone your repository and modify the UI source files:
+
+[source,bash]
+----
+git clone https://github.com/yourusername/my-antora-theme.git
+cd my-antora-theme
+npm install
+----
+
+Key files to customize:
+
+[cols="1,2"]
+|===
+| Directory | Purpose
+
+| `src/css/`
+| Stylesheets - colors, typography, layout
+
+| `src/layouts/`
+| Page templates (default.hbs, 404.hbs)
+
+| `src/partials/`
+| Reusable components (header, footer, nav, toc)
+
+| `src/js/`
+| Client-side JavaScript
+
+| `src/helpers/`
+| Handlebars helpers
+|===
+
+=== Step 4: Preview Locally
+
+[source,bash]
+----
+# Build the UI bundle
+npx gulp bundle
+
+# Build the preview site
+npx antora antora-playbook.yml
+
+# Open build/site/index.html in your browser
+----
+
+=== Step 5: Push Changes
+
+[source,bash]
+----
+git add .
+git commit -m "Customize theme"
+git push
+----
+
+The GitHub Action will automatically:
+
+. Build your UI bundle
+. Generate the preview site
+. Deploy to GitHub Pages
+. Create `preview.png`
+
+Your preview will be available at:
+`https://{username}.github.io/{repo-name}/`
+
+== Next Steps
+
+Once your theme is ready:
+
+. Verify your preview site is working
+. Check that `preview.png` exists in your repo
+. xref:submitting.adoc[Submit your theme to the gallery]
