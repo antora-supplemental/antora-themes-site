@@ -1,0 +1,117 @@
+= GitHub Topics for Antora Extensions
+:navtitle: GitHub Topics
+:description: Prescribed GitHub topic strings for registry discovery
+
+Topics describe *kind* and *capability* — not repo names. Do not tag `valentus-theme` on the Valentus repository; use `antora-theme` plus appearance topics.
+
+== Primary topics (exactly one)
+
+[cols="2,3"]
+|===
+| Topic | Use for
+
+| `antora-extension`
+| Extends Antora — UI modules, generator packages, chrome. Indexer scans for `ui-modules/registry.json5`.
+
+| `antora-theme`
+| Full publishable UI theme (bundle, `preview.png`, demo). Themes gallery.
+|===
+
+Do not require the vague `antora` topic — projects that merely *use* Antora tag it already.
+
+== Appearance topics (optional)
+
+[cols="2,3"]
+|===
+| Topic | Meaning
+
+| `antora-light-theme`
+| Full theme includes light appearance
+
+| `antora-dark-theme`
+| Full dark theme (not slipstreamable)
+
+| `antora-dark-mode`
+| Dark mode *overlay* installable into an existing theme
+|===
+
+== Category topics (optional)
+
+[cols="2,3"]
+|===
+| Topic | Meaning
+
+| `antora-wildcard-theme`
+| Full themes that do *not* fit the light/dark model (sepia, high-contrast palettes, etc.). Pair with `antora-theme`. Do *not* combine with `antora-light-theme` or `antora-dark-theme`.
+|===
+
+`antora-dark-theme` and `antora-dark-mode` are different:
+
+* *dark-theme* — complete dark theme product
+* *dark-mode* — extension layer (e.g. `antora-dark-mode` repo)
+
+== Examples
+
+=== antora-dark-mode (extension)
+
+[source]
+----
+antora-extension
+antora-dark-theme
+antora-dark-mode
+----
+
+Categorized as extension; appears under dark / dark-mode filters; hidden from default theme browse.
+
+=== Valentus (full theme, `valentus-theme` repo)
+
+Valentus is an Antora theme (from Latin *valere* / *valens*). Topics:
+
+[source]
+----
+antora-theme
+antora-light-theme
+antora-dark-theme
+----
+
+No repo-name topic. Default theme browse shows dual light+dark themes.
+
+=== Architexture (light theme)
+
+[source]
+----
+antora-theme
+antora-light-theme
+----
+
+Stone and Graphite is a light palette — browse under *Light*, not *Wildcard*.
+
+=== Hypothetical wildcard theme
+
+For a theme whose palette is neither light nor dark (e.g. sepia or solarized-only):
+
+[source]
+----
+antora-theme
+antora-wildcard-theme
+----
+
+Shows in the *Wildcard* browse filter only — no `antora-light-theme` or `antora-dark-theme`.
+
+== Discovery
+
+[source]
+----
+topic:antora-extension    # extensions catalog
+topic:antora-theme        # themes gallery
+----
+
+Manifest catalog is optional for `antora-extension` repos — indexer looks for `ui-modules/registry.json5` when present.
+
+== Repository renames
+
+The registry stores GitHub `repo.id` (numeric). It persists across renames within GitHub.
+
+If a repo is *deleted and recreated*, it gets a new id — contact a curator to re-link (automated claim flow planned). Same-owner renames need no action.
+
+Machine-readable schema: `/api/extensions/topics`
