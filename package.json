@@ -16,7 +16,7 @@
     "@node-rs/argon2": "^2.0.2",
     "@tailwindcss/vite": "^4.1.18",
     "arctic": "^3.7.0",
-    "astro": "^5.16.15",
+    "astro": "^6.4.6",
     "drizzle-orm": "^0.45.1",
     "lucia": "^3.2.2",
     "solid-js": "^1.9.11",
