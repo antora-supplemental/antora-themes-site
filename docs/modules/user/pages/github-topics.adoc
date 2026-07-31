@@ -29,10 +29,10 @@ Do not require the vague `antora` topic — projects that merely *use* Antora ta
 | Full theme includes light appearance
 
 | `antora-dark-theme`
-| Full dark theme (not slipstreamable)
+| Full theme includes a dark appearance (not a slipstream overlay). **Topic string only** — not the retired npm/package name `antora-dark-theme` (that package became `valentus-theme` + `antora-dark-mode`; see org docs *Theme products*).
 
 | `antora-dark-mode`
-| Dark mode *overlay* installable into an existing theme
+| Dark mode *overlay* installable into an existing theme (matches the `antora-dark-mode` repo role)
 |===
 
 == Category topics (optional)
@@ -45,23 +45,26 @@ Do not require the vague `antora` topic — projects that merely *use* Antora ta
 | Full themes that do *not* fit the light/dark model (sepia, high-contrast palettes, etc.). Pair with `antora-theme`. Do *not* combine with `antora-light-theme` or `antora-dark-theme`.
 |===
 
-`antora-dark-theme` and `antora-dark-mode` are different:
+`antora-dark-theme` (topic) and `antora-dark-mode` (topic) are different:
 
-* *dark-theme* — complete dark theme product
-* *dark-mode* — extension layer (e.g. `antora-dark-mode` repo)
+* *dark-theme topic* — full theme product that ships a dark appearance (e.g. Valentus)
+* *dark-mode topic* — slipstream overlay extension (the `antora-dark-mode` repo)
+
+Do not confuse the *topic* `antora-dark-theme` with the retired *package* of the same name.
+Product roles: link:https://antora-supplemental.github.io/docs/docs/theme-products.html[Theme products (org docs hub)^].
 
 == Examples
 
-=== antora-dark-mode (extension)
+=== antora-dark-mode (extension / overlay)
 
 [source]
 ----
 antora-extension
-antora-dark-theme
 antora-dark-mode
 ----
 
-Categorized as extension; appears under dark / dark-mode filters; hidden from default theme browse.
+Categorized as extension; appears under the dark-mode overlay filter.
+Do **not** also tag `antora-dark-theme` on this repo — that topic means a full dark theme product.
 
 === Valentus (full theme, `valentus-theme` repo)
 
@@ -75,6 +78,7 @@ antora-dark-theme
 ----
 
 No repo-name topic. Default theme browse shows dual light+dark themes.
+Dark mode is *bundled* in the Valentus release zip — do not also tag `antora-dark-mode` unless the repo also publishes a separate slipstream overlay.
 
 === Architexture (light theme)
 
