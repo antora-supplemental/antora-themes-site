@@ -29,24 +29,12 @@ The gallery uses https://lucia-auth.com[Lucia] for authentication with multiple 
 
 == OAuth Flow
 
+[.themed-svg]
+image::diagrams/oauth-flow.svg[OAuth authentication flow]
+
 [source,mermaid]
 ----
-sequenceDiagram
-    participant User
-    participant App
-    participant OAuth as OAuth Provider
-    participant DB as Database
-    
-    User->>App: Click "Login with GitHub"
-    App->>OAuth: Redirect with state
-    OAuth->>User: "Authorize this app?"
-    User->>OAuth: Approve
-    OAuth->>App: Callback with code
-    App->>OAuth: Exchange code for token
-    App->>OAuth: Fetch user profile
-    App->>DB: Find/create user
-    App->>DB: Create session
-    App->>User: Set cookie, redirect
+include::../images/diagrams/oauth-flow.mmd[]
 ----
 
 == API Endpoints

@@ -1,0 +1,27 @@
+site:
+  title: Antora Themes Gallery Docs
+  start_page: antora-themes-site::user:index.adoc
+
+content:
+  sources:
+    - url: ./../..
+      branches: HEAD
+      start_path: docs
+
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  supplemental_files: ../supplemental-ui
+
+antora:
+  extensions:
+    - require: '@antora/lunr-extension'
+
+asciidoc:
+  attributes:
+    source-highlighter: highlight.js
+    icons: font
+
+output:
+  dir: ../../build/docs

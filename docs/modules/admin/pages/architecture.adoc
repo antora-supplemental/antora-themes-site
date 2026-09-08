@@ -29,33 +29,12 @@
 
 == Application Flow
 
+[.themed-svg]
+image::diagrams/application-flow.svg[Application flow]
+
 [source,mermaid]
 ----
-graph TB
-    subgraph pages [Pages]
-        Home[Home Page]
-        Browse[Browse Page]
-        Submit[Submit Page]
-        Auth[Auth Pages]
-    end
-    
-    subgraph auth [Authentication]
-        GitHub[GitHub OAuth]
-        GitLab[GitLab OAuth]
-        Google[Google OAuth]
-        Email[Email/Password]
-    end
-    
-    subgraph data [Data Layer]
-        Drizzle[Drizzle ORM]
-        Turso[(Turso DB)]
-    end
-    
-    Home --> Drizzle
-    Browse --> Drizzle
-    Submit --> auth
-    auth --> Drizzle
-    Drizzle --> Turso
+include::../images/diagrams/application-flow.mmd[]
 ----
 
 == Directory Structure
@@ -95,40 +74,22 @@ src/
 
 === Page Request
 
+[.themed-svg]
+image::diagrams/page-request.svg[Page request sequence]
+
 [source,mermaid]
 ----
-sequenceDiagram
-    participant Browser
-    participant Vercel
-    participant Astro
-    participant Turso
-    
-    Browser->>Vercel: GET /browse
-    Vercel->>Astro: Handle request
-    Astro->>Turso: Query themes
-    Turso-->>Astro: Theme data
-    Astro-->>Vercel: Rendered HTML
-    Vercel-->>Browser: Response
+include::../images/diagrams/page-request.mmd[]
 ----
 
 === Theme Submission
 
+[.themed-svg]
+image::diagrams/theme-submission.svg[Theme submission sequence]
+
 [source,mermaid]
 ----
-sequenceDiagram
-    participant User
-    participant App
-    participant GitHub
-    participant Turso
-    
-    User->>App: Submit repo URL
-    App->>GitHub: Fetch repo metadata
-    GitHub-->>App: Name, stars, etc.
-    App->>GitHub: Check preview.png exists
-    GitHub-->>App: 200 OK
-    App->>Turso: Insert theme (pending)
-    Turso-->>App: Success
-    App-->>User: Submission confirmed
+include::../images/diagrams/theme-submission.mmd[]
 ----
 
 == Key Files

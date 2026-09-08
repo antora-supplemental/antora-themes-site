@@ -16,6 +16,10 @@ Themes (`ui.bundle`) are catalogued alongside Antora extensions and UI modules i
 
 This project was an Astro + SolidJS gallery with Lucia auth and Turso. Useful ideas (template CTAs, screenshot Action snippets, appearance filters) were merged into the registry `/themes` routes.
 
+== Changelog
+
+See link:CHANGELOG.adoc[the project changelog] for the retained gallery history and documentation maintenance.
+
 == Local exploration (read-only)
 
 The code remains for reference. Prefer cloning `antora-extensions-registry` for active work.

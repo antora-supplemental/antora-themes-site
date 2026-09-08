@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant Browser
+  participant Vercel
+  participant Astro
+  participant Turso
+  Browser->>Vercel: GET /browse
+  Vercel->>Astro: Handle request
+  Astro->>Turso: Query themes
+  Turso-->>Astro: Theme data
+  Astro-->>Vercel: Rendered HTML
+  Vercel-->>Browser: Response

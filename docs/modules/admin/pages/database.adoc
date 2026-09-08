@@ -6,53 +6,12 @@ The gallery uses Turso (LibSQL/SQLite) with Drizzle ORM.
 
 == Tables Overview
 
+[.themed-svg]
+image::diagrams/database-schema.svg[Gallery database schema]
+
 [source,mermaid]
 ----
-erDiagram
-    users ||--o{ sessions : has
-    users ||--o{ oauth_accounts : has
-    users ||--o{ themes : submits
-    
-    users {
-        text id PK
-        text email UK
-        text password_hash
-        text name
-        text avatar_url
-        int created_at
-    }
-    
-    sessions {
-        text id PK
-        text user_id FK
-        int expires_at
-    }
-    
-    oauth_accounts {
-        text id PK
-        text user_id FK
-        text provider
-        text provider_user_id
-        text provider_username
-        text access_token
-        int created_at
-    }
-    
-    themes {
-        text id PK
-        text name
-        text description
-        text author_id FK
-        text author_name
-        text repo_url UK
-        text demo_url
-        text preview_image
-        int stars
-        text tags
-        text status
-        int created_at
-        int updated_at
-    }
+include::../images/diagrams/database-schema.mmd[]
 ----
 
 == Table: users

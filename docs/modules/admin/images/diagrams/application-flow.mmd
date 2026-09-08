@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph pages [Pages]
+    Home[Home Page]
+    Browse[Browse Page]
+    Submit[Submit Page]
+    Auth[Auth Pages]
+  end
+  subgraph auth [Authentication]
+    GitHub[GitHub OAuth]
+    GitLab[GitLab OAuth]
+    Google[Google OAuth]
+    Email[Email and Password]
+  end
+  subgraph data [Data Layer]
+    Drizzle[Drizzle ORM]
+    Turso[(Turso DB)]
+  end
+  Home --> Drizzle
+  Browse --> Drizzle
+  Submit --> auth
+  auth --> Drizzle
+  Drizzle --> Turso

@@ -1,0 +1,16 @@
+= Changelog
+
+== 2026-09-08 — Themed documentation diagrams
+
+* Extract the five architecture, authentication, and database diagrams into named Mermaid sources.
+* Ship explicit Themed SVG manifests with deterministic standalone-adaptive and host artifacts.
+* Add isolated pinned diagram tooling so the archived application dependency tree and unrelated local work remain untouched.
+* Progressively upgrade marked Antora images with the sanitized Themed SVG 0.1.1 runtime.
+
+== Archived gallery
+
+The former Astro, SolidJS, Lucia, and Turso gallery was archived after its useful registry concepts moved to `antora-extensions-registry`. The retained source and administrator documentation remain historical reference material.
+
+== Initial gallery
+
+The project began as an Astro theme gallery with provider authentication, a Turso-backed catalog, browsing, and theme submission flows.

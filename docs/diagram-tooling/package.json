@@ -1,0 +1,23 @@
+{
+  "name": "antora-themes-site-diagram-tooling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node ../../scripts/generate-themed-doc-diagrams.mjs",
+    "check": "node ../../scripts/generate-themed-doc-diagrams.mjs --check",
+    "build:docs": "antora antora-playbook.yml"
+  },
+  "devDependencies": {
+    "@antora/lunr-extension": "1.0.0-alpha.12",
+    "@dev-centr/mermaid-svg-css-vars": "0.1.2",
+    "@dev-centr/themed-svg": "0.1.1",
+    "@mermaid-js/mermaid-cli": "11.17.0",
+    "antora": "3.1.14"
+  },
+  "packageManager": "pnpm@10.28.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "puppeteer"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "deterministicIds": true,
+  "deterministicIDSeed": "antora-themes-site-diagrams",
+  "handDrawnSeed": 1,
+  "htmlLabels": false,
+  "flowchart": {
+    "htmlLabels": false
+  },
+  "securityLevel": "strict",
+  "theme": "base"
+}

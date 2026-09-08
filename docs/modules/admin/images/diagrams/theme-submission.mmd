@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant User
+  participant App
+  participant GitHub
+  participant Turso
+  User->>App: Submit repo URL
+  App->>GitHub: Fetch repo metadata
+  GitHub-->>App: Name, stars, and metadata
+  App->>GitHub: Check preview.png
+  GitHub-->>App: 200 OK
+  App->>Turso: Insert pending theme
+  Turso-->>App: Success
+  App-->>User: Submission confirmed
