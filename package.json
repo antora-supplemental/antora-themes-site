@@ -28,7 +28,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@astrojs/vercel": "^9.0.4",
+    "@astrojs/vercel": "^10.0.2",
     "dotenv": "^17.2.3",
     "drizzle-kit": "^0.31.8"
   }
